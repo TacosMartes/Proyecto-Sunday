@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proyecto Sunday</title>
+<title>Your Personal Assistance</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#14101f;color:#f2eefc;display:flex;flex-direction:column;height:100dvh}
 header{padding:1rem;text-align:center;font-size:1.4rem;font-weight:700}
@@ -17,7 +17,7 @@ button{background:#7c5cff;color:#fff;border:none;border-radius:999px;padding:.9r
 </style>
 </head>
 <body>
-<header>🤖 Proyecto Sunday</header>
+<header>🤖 Your Personal Assistance</header>
 <div id="chat"></div>
 <form id="form"><input id="texto" placeholder="Escribe un mensaje…" autocomplete="off"><button>Enviar</button></form>
 <script>
@@ -36,7 +36,7 @@ function responder(texto){
   if(t.includes('chiste'))return '¿Qué le dice un semáforo a otro? No me mires, me estoy cambiando.';
   return 'No sé responder a eso todavía, pero estoy aprendiendo.';
 }
-pintar('¡Hola! Soy el asistente del Proyecto Sunday. Prueba a decirme «me llamo…», «recuerda que…» o «¿qué hora es?».','el');
+pintar('¡Hola! Soy el asistente Sunday. Prueba a decirme «me llamo…», «recuerda que…» o «¿qué hora es?».','el');
 document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault();
   const input=document.getElementById('texto');
