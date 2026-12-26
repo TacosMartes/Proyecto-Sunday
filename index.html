@@ -45,5 +45,21 @@ document.getElementById('form').addEventListener('submit',e=>{
   setTimeout(()=>pintar(responder(texto),'el'),350);
 });
 </script>
+
+<div id="login" style="position:fixed;inset:0;background:#14101f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:10;text-align:center;padding:1rem">
+<h1>🤖 Your Personal Assistance</h1>
+<p>Para entrar tienes que iniciar sesión con Google.</p>
+<div id="google-boton"></div>
+</div>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+fetch('/api/config').then(r=>r.json()).then(cfg=>{
+  if(!cfg.google_client_id){document.getElementById('google-boton').textContent='Falta configurar el inicio de sesión con Google.';return;}
+  google.accounts.id.initialize({client_id:cfg.google_client_id,callback:function(){
+    document.getElementById('login').style.display='none';
+  }});
+  google.accounts.id.renderButton(document.getElementById('google-boton'),{theme:'filled_blue',size:'large',text:'signin_with'});
+});
+</script>
 </body>
 </html>
