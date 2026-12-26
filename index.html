@@ -57,8 +57,39 @@ fetch('/api/config').then(r=>r.json()).then(cfg=>{
   if(!cfg.google_client_id){document.getElementById('google-boton').textContent='Falta configurar el inicio de sesión con Google.';return;}
   google.accounts.id.initialize({client_id:cfg.google_client_id,callback:function(){
     document.getElementById('login').style.display='none';
+    if(!localStorage.getItem('agente-config')){
+      document.getElementById('personalizar').style.display='flex';
+    }
   }});
   google.accounts.id.renderButton(document.getElementById('google-boton'),{theme:'filled_blue',size:'large',text:'signin_with'});
+});
+</script>
+
+<div id="personalizar" style="position:fixed;inset:0;background:#14101f;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;z-index:9;text-align:center;padding:1rem;overflow-y:auto">
+<h2>Personaliza a tu agente</h2>
+<label>Nombre del agente<br><input id="p-nombre" placeholder="Sunday"></label>
+<label>Cómo quieres que te llame<br><input id="p-usuario" placeholder="Tu nombre"></label>
+<label>Personalidad<br>
+<select id="p-personalidad">
+<option value="amable">Amable</option>
+<option value="divertido">Divertido</option>
+<option value="serio">Serio</option>
+<option value="breve">Breve y directo</option>
+</select></label>
+<label>Color<br><input id="p-color" type="color" value="#7c5cff"></label>
+<button id="p-guardar">Guardar y empezar</button>
+</div>
+<script>
+document.getElementById('p-guardar').addEventListener('click',function(){
+  const cfg={
+    nombre:document.getElementById('p-nombre').value||'Sunday',
+    usuario:document.getElementById('p-usuario').value,
+    personalidad:document.getElementById('p-personalidad').value,
+    color:document.getElementById('p-color').value
+  };
+  localStorage.setItem('agente-config',JSON.stringify(cfg));
+  document.querySelector('header').textContent='🤖 '+cfg.nombre;
+  document.getElementById('personalizar').style.display='none';
 });
 </script>
 </body>
