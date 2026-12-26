@@ -69,6 +69,19 @@ fetch('/api/config').then(r=>r.json()).then(cfg=>{
 <h2>Personaliza a tu agente</h2>
 <label>Nombre del agente<br><input id="p-nombre" placeholder="Sunday"></label>
 <label>Cómo quieres que te llame<br><input id="p-usuario" placeholder="Tu nombre"></label>
+<label>Género<br>
+<select id="p-genero">
+<option value="femenino">Femenino</option>
+<option value="masculino">Masculino</option>
+<option value="neutro">Neutro</option>
+</select></label>
+<label>Voz<br>
+<select id="p-voz">
+<option value="relajada">Relajada</option>
+<option value="alegre">Alegre</option>
+<option value="seria">Seria</option>
+<option value="suave">Suave</option>
+</select></label>
 <label>Personalidad<br>
 <select id="p-personalidad">
 <option value="amable">Amable</option>
@@ -84,6 +97,8 @@ document.getElementById('p-guardar').addEventListener('click',function(){
   const cfg={
     nombre:document.getElementById('p-nombre').value||'Sunday',
     usuario:document.getElementById('p-usuario').value,
+    genero:document.getElementById('p-genero').value,
+    voz:document.getElementById('p-voz').value,
     personalidad:document.getElementById('p-personalidad').value,
     color:document.getElementById('p-color').value
   };
