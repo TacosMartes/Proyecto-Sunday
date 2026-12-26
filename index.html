@@ -76,12 +76,7 @@ fetch('/api/config').then(r=>r.json()).then(cfg=>{
 <option value="neutro">Neutro</option>
 </select></label>
 <label>Voz<br>
-<select id="p-voz">
-<option value="relajada">Relajada</option>
-<option value="alegre">Alegre</option>
-<option value="seria">Seria</option>
-<option value="suave">Suave</option>
-</select></label>
+<select id="p-voz"></select></label>
 <label>Personalidad<br>
 <select id="p-personalidad">
 <option value="amable">Amable</option>
@@ -106,6 +101,29 @@ document.getElementById('p-guardar').addEventListener('click',function(){
   document.querySelector('header').textContent='🤖 '+cfg.nombre;
   document.getElementById('personalizar').style.display='none';
 });
+</script>
+
+<script>
+const vocesPorGenero={
+  femenino:['Relajada','Alegre','Suave','Seria'],
+  masculino:['Relajada','Alegre','Grave','Seria'],
+  neutro:['Relajada','Alegre','Seria']
+};
+function actualizarVoces(){
+  const genero=document.getElementById('p-genero').value;
+  const sel=document.getElementById('p-voz');
+  sel.innerHTML='';
+  vocesPorGenero[genero].forEach(function(v){
+    const o=document.createElement('option');
+    o.value=v.toLowerCase();
+    o.textContent='Voz '+genero.slice(0,-1)+'a '+v.toLowerCase();
+    if(genero==='masculino')o.textContent='Voz masculina '+v.toLowerCase();
+    if(genero==='neutro')o.textContent='Voz neutra '+v.toLowerCase();
+    sel.appendChild(o);
+  });
+}
+document.getElementById('p-genero').addEventListener('change',actualizarVoces);
+actualizarVoces();
 </script>
 </body>
 </html>
