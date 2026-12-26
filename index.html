@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto Sunday</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#14101f;color:#f2eefc;display:flex;flex-direction:column;height:100dvh}
+header{padding:1rem;text-align:center;font-size:1.4rem;font-weight:700}
+#chat{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.msg{max-width:80%;padding:.7rem 1rem;border-radius:1.1rem;line-height:1.4}
+.yo{align-self:flex-end;background:#7c5cff;color:#fff}
+.el{align-self:flex-start;background:#2a2340}
+form{display:flex;gap:.5rem;padding:1rem}
+input{flex:1;padding:.9rem;border-radius:999px;border:none;font-size:1rem}
+button{background:#7c5cff;color:#fff;border:none;border-radius:999px;padding:.9rem 1.4rem;font-weight:700}
+</style>
+</head>
+<body>
+<header>🤖 Proyecto Sunday</header>
+<div id="chat"></div>
+<form id="form"><input id="texto" placeholder="Escribe un mensaje…" autocomplete="off"><button>Enviar</button></form>
+<script>
+const chat=document.getElementById('chat');
+const memoria=JSON.parse(localStorage.getItem('sunday')||'{"nombre":null,"notas":[]}');
+function guardar(){localStorage.setItem('sunday',JSON.stringify(memoria));}
+function pintar(texto,clase){const d=document.createElement('div');d.className='msg '+clase;d.textContent=texto;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function responder(texto){
+  const t=texto.toLowerCase().trim();
+  if(t.includes('hola'))return '¡Hola'+(memoria.nombre?', '+memoria.nombre:'')+'! ¿En qué te ayudo?';
+  if(t.startsWith('me llamo ')){memoria.nombre=texto.slice(9).trim();guardar();return 'Encantado, '+memoria.nombre+'. Lo recordaré.';}
+  if(t.includes('hora'))return 'Son las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'.';
+  if(t.includes('fecha')||t.includes('día es'))return 'Hoy es '+new Date().toLocaleDateString('es-ES')+'.';
+  if(t.startsWith('recuerda que ')){memoria.notas.push(texto.slice(13).trim());guardar();return 'Apuntado.';}
+  if(t.includes('qué recuerdas')||t.includes('que recuerdas'))return 'Recuerdo: '+(memoria.notas.length?memoria.notas.join('; '):'todavía nada.');
+  if(t.includes('chiste'))return '¿Qué le dice un semáforo a otro? No me mires, me estoy cambiando.';
+  return 'No sé responder a eso todavía, pero estoy aprendiendo.';
+}
+pintar('¡Hola! Soy el asistente del Proyecto Sunday. Prueba a decirme «me llamo…», «recuerda que…» o «¿qué hora es?».','el');
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=document.getElementById('texto');
+  const texto=input.value.trim(); if(!texto)return;
+  pintar(texto,'yo'); input.value='';
+  setTimeout(()=>pintar(responder(texto),'el'),350);
+});
+</script>
+</body>
+</html>
